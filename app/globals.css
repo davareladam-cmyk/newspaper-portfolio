@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─── */
+:root {
+  --paper: #f5f0e8;
+  --paper-dark: #e8e0cc;
+  --ink: #1a1a1a;
+  --ink-light: #4a4a4a;
+  --ink-faint: #9a9a9a;
+  --rule: #2a2a2a;
+  --accent-red: #c0392b;
+  --accent-red-dim: #962d22;
+  --white: #fefefe;
+  --column-gap: 1px;
+}
+
+.dark {
+  --paper: #121212;
+  --paper-dark: #1e1e1e;
+  --ink: #e8e0d0;
+  --ink-light: #b0a898;
+  --ink-faint: #6a6258;
+  --rule: #d0c8b8;
+  --accent-red: #e05040;
+  --accent-red-dim: #c03828;
+  --white: #1e1e1e;
+}
+
+/* ─── Base Styles ─── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-baskerville), Georgia, serif;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ─── Paper Texture (SVG feTurbulence) ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+p {
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+/* ─── Column Rules ─── */
+.column-rule {
+  position: relative;
+}
+
+.column-rule::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--column-gap);
+  height: 100%;
+  background-color: var(--rule);
+  opacity: 0.3;
+}
+
+/* ─── Decorative Rules ─── */
+.rule-triple {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.rule-triple::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background-color: var(--ink);
+}
+
+.rule-triple::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background-color: var(--ink);
+}
+
+.rule-single {
+  height: 1px;
+  background-color: var(--rule);
+  opacity: 0.4;
+  width: 100%;
+}
+
+/* ─── Drop Cap ─── */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 4.5em;
+  line-height: 0.8;
+  padding-right: 6px;
+  padding-top: 4px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ─── Section Flag ─── */
+.section-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+.dark .section-flag {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ─── Pull Quote ─── */
+.pull-quote {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 1.5rem 0;
+  margin: 2rem 0;
+}
+
+/* ─── Masthead ─── */
+.masthead-rule {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ink) 10%,
+    var(--ink) 90%,
+    transparent
+  );
+  height: 1px;
+}
+
+/* ─── Custom Cursor ─── */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-faint);
+  border-radius: 0;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ─── Skill Dots ─── */
+.skill-dot {
+  display: inline-block;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+
+.skill-dot.filled {
+  opacity: 1;
+}
+
+/* ─── Telegram Form ─── */
+.telegram-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink-light);
+  border-radius: 0;
+  padding: 8px 0;
+  width: 100%;
+  color: var(--ink);
+  font-family: var(--font-baskerville), Georgia, serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.telegram-input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.telegram-input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ─── Testimonial Carousel ─── */
+.testimonial-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 1rem;
+}
+
+.testimonial-track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonial-card {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* ─── Page Transition ─── */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background-color: var(--ink);
+  z-index: 9999;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Print Styles ─── */
+@media print {
+  body::before {
+    display: none;
+  }
+}
+
+/* ─── Utility Classes ─── */
+.font-display { font-family: var(--font-playfair), Georgia, serif; }
+.font-body { font-family: var(--font-baskerville), Georgia, serif; }
+.font-byline { font-family: var(--font-im-fell), Georgia, serif; }
+.font-mono { font-family: var(--font-courier), 'Courier New', monospace; }
+.font-ui { font-family: var(--font-dm-sans), system-ui, sans-serif; }
+
+.text-ink { color: var(--ink); }
+.text-ink-light { color: var(--ink-light); }
+.text-ink-faint { color: var(--ink-faint); }
+.text-accent { color: var(--accent-red); }
+.bg-paper { background-color: var(--paper); }
+.bg-paper-dark { background-color: var(--paper-dark); }
+.border-rule { border-color: var(--rule); }
